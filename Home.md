@@ -30,7 +30,7 @@ This authentication provider installs the same way as any other extension in DNN
 
 This authentication provider upgrades the same way as any other extension in DNN.  
 
-## How to Use  
+## Configuration  
 
 Once installed, all you need to do is navigate to the website as a superuser.  
 
@@ -45,6 +45,32 @@ You'll now see the `Upendo Simple Auth` provider listed as an option for the `De
 Select the `Upendo Simple Auth` option, and save your changes.  
 
 That's it!  The very next page load will have your end users now using this new method of authenticating.  
+
+## How to Use  
+
+End-users will now have a streamlined user experience when logging in.  Here's there new workflow:  
+
+1. Visit the site.  
+2. Choose to login.  
+3. When viewing the form, they enter their username, then click the `Send Code` link.  
+4. An email is generated and sent to the email address for that user account, if it exists.  
+5. The end-user copies the code from their email, and pastes it into the login form.  
+6. Click to log in.  
+
+That's it!  They're logged in, as long as the code is accurate.  
+
+## Locking Out  
+
+End-users that try unsuccessfully 3-times in a row will become locked out of the login form for 1-hour.  
+
+## Unlocking Users  
+
+In the future, the plan is to implement a user management view of some kind to help you manage this feature.  
+
+In the meantime, you can do either:  
+
+* Tell the end-user to wait until the timeout expires.  
+* Find the user record in the `Upendo_SimpleAuthVerification` table by their username and delete it.  Then, clear cache.  
 
 ## Email Tokens  
 
