@@ -1,80 +1,138 @@
-# Upendo DNN Simple Authentication Provider 🔒🔑  
+# Upendo Simple Authentication Provider
 
-This extension helps you to provide a more modern form of authenticating users on your DNN website.  Instead of using the archaic username and password method of logging in, it instead relies on the authentication security provided by the email provider of choice by the end end-user.  
+The Upendo Simple Authentication Provider allows website users to sign in with a verification code sent to the email address associated with their account. Users enter their username, request a code, and enter that code on the login page.
 
-When they attempt to log in, they'll be sent an email, where they'll need to copy the code in their email, then paste it into the login form.  If the code is correct, then they'll be logged in.  
+This wiki is written for site administrators and end-users. It describes the current provider workflow, portal configuration, email requirements, troubleshooting, and supported email-template tokens.
 
-In the interest of keeping things tidy, codes are automatically cleared out as they expire, and after 5 subsequent failed attempts, end-users must wait an hour before they can try again.  
+## Supported package lines
 
-How do you say "Easy Security" without saying "easy security?"  Oh, never mind. 😎  
+Use the package that matches the installed site platform:
 
-<hr />  
+- **9.x package:** version 9.13.0 or later in the 9.x series.
+- **10.x package:** version 10.2.0 or later in the 10.x series.
 
-## `Sponsors == (typeOf superHuman) Awesome;`  
+Do not install a package from one major version line into the other. Always back up the website and database before installation or upgrade.
 
-> Yes, it's not real code. It's just supposed to be fun. :P
+## Administrator setup
 
-This solution is created and maintained by [Upendo Ventures](https://upendoventures.com/What/CMS/DNN) for the [DNN CMS Community](https://dnncommunity.org). Please consider [sponsoring us](https://github.com/sponsors/UpendoVentures) for this and [the many other open-source efforts we do](https://upendoventures.com/What/CMS/DNN/Extensions).  It's a lot.  :)  
+### Install the provider
 
-- [Sponsor Us](https://github.com/sponsors/UpendoVentures) (we're grateful at any level 🙏🏽)  
+1. Sign in to the administration interface as a host user or superuser.
+2. Open the **Extensions** page.
+3. Choose **Install Extension** or the equivalent upload action.
+4. Upload the package that matches the installed platform version.
+5. Review the package information and complete the installation.
+6. Confirm that the installation finishes without an error.
 
-<hr />  
+The optional symbols package is for troubleshooting and development. It is not required for normal operation.
 
-# Documentation  
+### Enable the provider for a portal
 
-## How to Install  
+Provider enablement is portal-scoped. To enable it:
 
-This authentication provider installs the same way as any other extension in DNN.  
+1. Open the authentication-provider or authentication-settings area.
+2. Locate **Upendo Simple Auth**.
+3. Open its settings for the intended portal.
+4. Enable the provider and save the settings.
+5. Open the portal login page and confirm that the provider is available as the active authentication method.
 
-## How to Upgrade  
+Changing the setting for one portal does not intentionally change the setting for another portal in the same installation.
 
-This authentication provider upgrades the same way as any other extension in DNN.  
+### Prepare email delivery
 
-## Configuration  
+The provider sends verification messages through the platform mail service. Before enabling the provider for users:
 
-Once installed, all you need to do is navigate to the website as a superuser.  
+1. Confirm the portal's site email address.
+2. Confirm the host SMTP settings.
+3. Send a normal test message if the platform provides that option.
+4. Check the recipient inbox and junk or spam folders.
+5. Confirm that the sender address is allowed by the site's mail provider.
 
-Next, use the persona bar to find the `Security` view in the Manage menu.  
+Verification-code delivery outcomes are recorded in the platform event log. Use those entries together with the mail and SMTP logs when investigating delivery problems.
 
-![image](https://github.com/UpendoVentures/Upendo-DNN-Simple-Auth-Provider/assets/938023/79e9dd85-c2c3-4822-8600-6c25a62b3d2f)
+## End-user workflow
 
-You'll now see the `Upendo Simple Auth` provider listed as an option for the `Default Authentication Provider` field.  
+1. Open the website login page.
+2. Enter a username, or an accepted email address when the portal is configured to use email addresses as usernames.
+3. Select **Send Code**.
+4. Check the email inbox and junk or spam folders.
+5. Enter the newest code in the **Verification Code** field.
+6. Select **Login**, or press Enter while the login form is focused.
 
-![image](https://github.com/UpendoVentures/Upendo-DNN-Simple-Auth-Provider/assets/938023/92acd4d2-ea67-46f8-b06b-61df7089ca64)
+The form shows a countdown when another request must wait. The countdown may appear in seconds or in an hours/minutes/seconds format. Users should keep the original login page open while checking email and should use the newest code associated with that page.
 
-Select the `Upendo Simple Auth` option, and save your changes.  
+If the submitted username cannot be used, the page may show a general message rather than identifying a specific account. This is expected behavior.
 
-That's it!  The very next page load will have your end users now using this new method of authenticating.  
+## Request intervals and code expiration
 
-## How to Use  
+The provider assigns each requested code a 15-minute expiration time. Code requests are also subject to wait intervals. The first requests use a shorter interval, while repeated requests can require a longer wait. The login page displays the applicable countdown and tells the user when another request can be made.
 
-End-users will now have a streamlined user experience when logging in.  Here's there new workflow:  
+These intervals apply to requesting a new code. They should not be described as a failed-login lockout policy.
 
-1. Visit the site.  
-2. Choose to login.  
-3. When viewing the form, they enter their username, then click the `Send Code` link.  
-4. An email is generated and sent to the email address for that user account, if it exists.  
-5. The end-user copies the code from their email, and pastes it into the login form.  
-6. Click to log in.  
+## Troubleshooting
 
-That's it!  They're logged in, as long as the code is accurate.  
+### The provider is not available
 
-## Locking Out  
+- Confirm that installation completed successfully.
+- Confirm that the package matches the platform major version.
+- Confirm that **Upendo Simple Auth** is enabled for the current portal.
+- Confirm that the provider is selected or available in the authentication configuration.
+- Reload the login page after saving portal settings.
 
-End-users that try unsuccessfully 3-times in a row will become locked out of the login form for 1-hour.  
+### The Send Code action is disabled
 
-## Unlocking Users  
+- Enter a username or accepted email address.
+- Correct any visible validation message.
+- Wait for the displayed countdown to finish.
+- Reload the login page if it was left open across a long period or configuration change.
 
-In the future, the plan is to implement a user management view of some kind to help you manage this feature.  
+### The email does not arrive
 
-In the meantime, you can do either:  
+1. Confirm the account email address.
+2. Check junk, spam, quarantine, and mail-routing folders.
+3. Confirm the portal email address and host SMTP settings.
+4. Confirm that the configured template path exists and is readable.
+5. Review the platform event log for a delivery success or failure entry.
+6. Ask the mail administrator to check outbound rejection or throttling.
 
-* Tell the end-user to wait until the timeout expires.  
-* Find the user record in the `Upendo_SimpleAuthVerification` table by their username and delete it.  Then, clear cache.  
+### The code is rejected or expired
 
-## Email Tokens  
+- Use the newest email message.
+- Check for copying errors or extra spaces.
+- Confirm that the code is being entered on the same portal login page that requested it.
+- Confirm that the username matches the account that received the email.
+- Request a new code after the page permits another request.
 
-The emails generated have a template that includes tokens.  
+## Customize the verification email
 
-* [Token Replacement](https://github.com/UpendoVentures/Upendo-DNN-Simple-Auth-Provider/wiki/Available-Tokens-for-the-Email-Template)  
+The default template is installed at:
 
+```text
+/DesktopModules/UpendoDnnSimpleAuthProvider/Templates/EmailTemplate.html
+```
+
+The portal setting that identifies the template is:
+
+```text
+UpendoSimpleDnnAuth.ConfirmEmail
+```
+
+The supported replacement tokens are documented on the [Available Tokens for the Email Template](Available-Tokens-for-the-Email-Template) page. Tokens are case-sensitive. The default template includes sample footer content, so administrators should customize and test it before production use.
+
+## Upgrade and uninstall guidance
+
+Before upgrading, back up the website and database, confirm the package line, back up customized email templates, and test code request, email delivery, countdown behavior, sign-in, and sign-out after installation.
+
+Before uninstalling, confirm that an alternate sign-in method is available for administrators and users. The uninstall process removes the provider's verification-code table and its portal settings. Keep a backup before uninstalling.
+
+## Support checklist
+
+When requesting help, provide the platform version, provider package version, affected portal, failing workflow step, relevant timestamp, event-log message, and whether the email template is customized.
+
+Do not include passwords, verification codes, SMTP credentials, connection strings, or private user information in a support request.
+
+<hr />
+
+## Sponsors
+
+This project is maintained by [Upendo Ventures](https://upendoventures.com/What/CMS/DNN/Extensions). Please consider [sponsoring the project](https://github.com/sponsors/UpendoVentures).

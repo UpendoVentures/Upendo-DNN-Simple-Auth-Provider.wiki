@@ -1,6 +1,35 @@
-The following replacement tokens can be used in your email template.  When used, they'll be replaced with the expected content before the email is sent to your website visitors.  
+# Available Tokens for the Email Template
 
-* `{CODE}` - Gets replaced with the verification code that's used to validate the end-user.  
-* `{LOGO_URL}` - Gets replaced with the URL of the logo of the website, specified in your website's Site Settings.  
-* `{PORTALNAME}` - Gets replaced with the name of the website, specified in your website's Site Settings.  
-* `{PORTALALIAS}` - Gets replaced with the primary URL of the website, specified in your website's Site Settings.  
+The provider replaces these tokens before sending the verification email. Tokens are case-sensitive and must be entered exactly as shown.
+
+| Token | Replacement |
+| --- | --- |
+| `{CODE}` | The verification code sent to the user. |
+| `{LOGO_URL}` | The URL of the portal or site icon used by the provider. |
+| `{PORTALNAME}` | The current portal name. |
+| `{PORTALALIAS}` | The default alias for the current portal. |
+
+## Template location
+
+The default template is installed at:
+
+```text
+/DesktopModules/UpendoDnnSimpleAuthProvider/Templates/EmailTemplate.html
+```
+
+The portal setting that identifies the active template is:
+
+```text
+UpendoSimpleDnnAuth.ConfirmEmail
+```
+
+## Editing recommendations
+
+- Keep `{CODE}` prominent and easy to copy.
+- Explain that the user should enter the code on the login page that requested it.
+- Keep the message readable on mobile devices and in common email clients.
+- Keep links and image URLs valid for the deployed portal.
+- Replace the sample footer content before production use.
+- Test the rendered email after every template change.
+
+The provider supports `{PORTALNAME}` in replacement processing. Use the uppercase token shown above rather than changing its capitalization.
