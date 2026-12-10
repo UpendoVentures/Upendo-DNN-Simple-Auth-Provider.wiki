@@ -117,7 +117,7 @@ The portal setting that identifies the template is:
 UpendoSimpleDnnAuth.ConfirmEmail
 ```
 
-The supported replacement tokens are documented on the [Available Tokens for the Email Template](Available-Tokens-for-the-Email-Template) page. Tokens are case-sensitive. The default template includes sample footer content, so administrators should customize and test it before production use.
+The supported replacement tokens are documented on the [Available Tokens for the Email Template](https://github.com/UpendoVentures/Upendo-DNN-Simple-Auth-Provider/wiki/Available-Tokens-for-the-Email-Template) page. Tokens are case-sensitive. The default template includes sample footer content, so administrators should customize and test it before production use.
 
 ## Upgrade and uninstall guidance
 
